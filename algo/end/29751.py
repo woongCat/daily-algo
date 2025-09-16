@@ -1,0 +1,2 @@
+a,b = map(int,input().strip().split())
+print(round((a*b)*0.5,1))
