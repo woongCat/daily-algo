@@ -1,0 +1,84 @@
+a, b, c = 
+# 인접 리스트를 이용한 그래프 탐색
+found link(root) 1
+    visit 1
+        found link 2
+            visit 2
+                found link 3
+                    visit 3
+                        link not found
+                link not found
+        found link 3
+            already visited 
+        found link 4
+            visit 4
+                found link 3
+                    already visited
+                link not found
+        link not found 
+end
+
+# 수행 시간
+# 정점의 제곱
+visit : 4 # 노드 개수가 4개여서 4번 방문함
+found link : 5 + 1 # 링크의 개수만큼 found함
+link not found : 4 # 노드 개수만큼 link not found
+already visited : 2 #  
+
+정점의 개수 : N = 4
+간선의 개수 : M = 5 
+
+수행시간 : T = visit +  found link +link not found + already visited 
+             = (visit + aleardy visited) + found link + link not found
+             = 2 * found link + link not found
+             = 2 * (M+1) + N
+             => O(M+N)
+             
+             
+###
+# 인접 행렬을 이용한 그래프 탐색
+visited 1: o
+visited 2: o
+visited 3: o
+visited 4: x
+
+found link(root) 1
+    visit 1
+        link not found 1
+        found link 2
+            visit 2
+                link not found 1
+                link not found 2
+                found link 3
+                    visit 3
+                        link not found 1
+                        link not found 2
+                        link not found 3
+                        link not found 4
+                link not found 4
+        found link 3
+            already visited
+        found link 4
+            visit 4
+                link not found 1
+                link not found 2
+                found link 3
+                    already visited
+                link not found 4
+end
+
+o - o - o -o
+
+0 1 0 0
+1 0 1 0
+0 1 0 1
+0 0 1 0
+
+found link : 6
+link not found : 11
+visit + already visited = found link 
+found link + link not found = visit * n
+
+정점의 개수 : N = 4
+간선의 개수 : M = 5
+time = 

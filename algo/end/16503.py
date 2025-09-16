@@ -1,0 +1,5 @@
+cal=input().split()
+ans1=int(eval(str(int(eval(''.join(cal[0:3]))))+''.join(cal[3:5])))
+ans2=int(eval(''.join(cal[0:2])+str(int(eval(''.join(cal[2:5]))))))
+print(min(ans1,ans2))
+print(max(ans1,ans2))
