@@ -67,4 +67,4 @@ def run_tests(number):
             print(result)
             
 if __name__ == "__main__":
-    run_tests(10828)
+    run_tests(9093)
